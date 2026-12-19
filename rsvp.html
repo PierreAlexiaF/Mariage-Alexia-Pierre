@@ -9,18 +9,14 @@
 <body>
 
   <nav class="nav" id="nav">
-    <a href="index.html">
-      <img class="nav-logo" src="images/logo-transparent.png" alt="Alexia + Pierre">
-    </a>
+    <a href="index.html"><img class="nav-logo" src="images/logo-transparent.png" alt="Alexia + Pierre"></a>
     <ul class="nav-links">
       <li><a href="infos-pratiques.html">Infos pratiques</a></li>
       <li><a href="liste-de-mariage.html">Liste de mariage</a></li>
       <li><a href="infos-complementaires.html">FAQ</a></li>
       <li><a href="rsvp.html" class="nav-cta active">Confirmer ma présence</a></li>
     </ul>
-    <button class="hamburger" id="hamburger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
   </nav>
 
   <div class="mobile-menu" id="mobileMenu">
@@ -32,60 +28,35 @@
 
   <header style="padding: 140px 24px 60px; text-align:center; background: var(--creme);">
     <p class="section-subtitle">Nous avons hâte de vous voir</p>
-    <h1 style="font-size:clamp(36px,6vw,64px); font-weight:300; color:var(--rouge); letter-spacing:0.04em;">
-      Confirmer ma présence
-    </h1>
+    <h1 style="font-size:clamp(36px,6vw,64px); font-weight:300; color:var(--rouge); letter-spacing:0.04em;">Confirmer ma présence</h1>
   </header>
 
   <section class="section" style="padding-top: 48px;">
     <div class="rsvp-form">
-
-      <div class="rsvp-deadline">
-        <span class="rsvp-deadline-icon">📅</span>
-        <div>
-          Date limite de réponse : <strong>30 septembre 2026</strong><br>
-          <span style="font-size:12px; color: var(--gris);">Merci de confirmer avant cette date pour faciliter notre organisation.</span>
-        </div>
-      </div>
-
       <form id="rsvpForm" action="https://formspree.io/f/mbdvyapa" method="POST" novalidate>
 
-        <!-- Identité -->
         <div class="form-group">
           <label class="form-label" for="prenom-nom">Prénom et nom <span class="required">*</span></label>
           <input class="form-input" type="text" id="prenom-nom" name="nom" placeholder="ex : Marie Dupont" required>
         </div>
-
         <div class="form-group">
           <label class="form-label" for="email">Email <span class="required">*</span></label>
           <input class="form-input" type="email" id="email" name="email" placeholder="votre@email.com" required>
         </div>
-
-        <!-- Présence -->
         <div class="form-group">
           <label class="form-label">Serez-vous présent(e) ? <span class="required">*</span></label>
           <div class="form-radio-group">
-            <label class="form-radio-label">
-              <input type="radio" name="presence" value="oui" required>
-              🥂 Oui, avec plaisir !
-            </label>
-            <label class="form-radio-label">
-              <input type="radio" name="presence" value="non">
-              😢 Je ne pourrai pas venir
-            </label>
+            <label class="form-radio-label"><input type="radio" name="presence" value="oui" required> 🥂 Oui, avec plaisir !</label>
+            <label class="form-radio-label"><input type="radio" name="presence" value="non"> 😢 Je ne pourrai pas venir</label>
           </div>
         </div>
 
-        <!-- SI NON -->
         <div class="form-group conditional" id="bloc-absent">
           <label class="form-label" for="message-absent">Un mot pour les mariés</label>
           <textarea class="form-textarea" id="message-absent" name="message_absent" placeholder="Laissez-nous un message…" rows="4"></textarea>
         </div>
 
-        <!-- SI OUI -->
         <div class="conditional" id="bloc-present">
-
-          <!-- Accompagnants -->
           <div class="form-group">
             <label class="form-label" for="nb-accompagnants">Nombre d'accompagnants adultes <span class="required">*</span></label>
             <select class="form-select" id="nb-accompagnants" name="nb_accompagnants">
@@ -97,36 +68,26 @@
               <option value="5">+ 5 personnes</option>
             </select>
           </div>
-
           <div class="form-group conditional" id="bloc-accompagnants">
             <label class="form-label">Prénom(s) de vos accompagnants</label>
             <div class="companions-list" id="companions-list"></div>
           </div>
 
-          <!-- Enfants -->
           <div class="form-group" style="background: white; border: 1px solid rgba(0,0,0,0.08); padding: 24px 28px;">
             <label class="form-label">Venez-vous avec des enfants ?</label>
-            <p style="font-size:13px; color:var(--gris); margin-bottom:16px; line-height:1.7;">
-              Notre mariage est pensé comme une fête pour adultes — nous préférons que vous veniez sans enfants pour profiter pleinement de la soirée. Si vous avez des contraintes particulières, n'hésitez pas à nous le préciser ci-dessous ou à nous contacter directement.
-            </p>
+            <p style="font-size:13px; color:var(--gris); margin-bottom:16px; line-height:1.7;">Notre mariage est pensé comme une fête pour adultes — nous préférons que vous veniez sans enfants pour profiter pleinement de la soirée. Si vous avez des contraintes particulières, n'hésitez pas à nous le préciser ci-dessous ou à nous contacter directement.</p>
             <div class="form-radio-group">
-              <label class="form-radio-label">
-                <input type="radio" name="enfants" value="non" checked> Non
-              </label>
-              <label class="form-radio-label">
-                <input type="radio" name="enfants" value="oui"> Oui, j'ai une contrainte
-              </label>
+              <label class="form-radio-label"><input type="radio" name="enfants" value="non" checked> Non</label>
+              <label class="form-radio-label"><input type="radio" name="enfants" value="oui"> Oui, j'ai une contrainte</label>
             </div>
           </div>
-
           <div class="form-group conditional" id="bloc-enfants" style="margin-top:12px;">
             <label class="form-label" for="detail-enfants">Précisez</label>
             <textarea class="form-textarea" id="detail-enfants" name="detail_enfants" placeholder="Nombre d'enfants, âge, contrainte particulière…" rows="3"></textarea>
           </div>
 
-          <!-- Allergies -->
           <div class="form-group">
-            <label class="form-label">Régimes alimentaires & allergies</label>
+            <label class="form-label">Régimes alimentaires &amp; allergies</label>
             <div class="form-check-group" style="margin-bottom:12px;">
               <label class="form-check-label"><input type="checkbox" name="regime" value="vegetarien"> Végétarien</label>
               <label class="form-check-label"><input type="checkbox" name="regime" value="vegan"> Vegan</label>
@@ -136,38 +97,22 @@
             </div>
             <input class="form-input" type="text" name="allergies_autres" placeholder="Autre allergie ou précision…">
           </div>
-
-
         </div>
-        <!-- /bloc-present -->
 
-        <!-- Message libre -->
         <div class="form-group">
           <label class="form-label" for="message-libre">Un message pour nous ?</label>
           <textarea class="form-textarea" id="message-libre" name="message_libre" placeholder="Questions, surprises, déclarations d'amour aux mariés…" rows="4"></textarea>
         </div>
 
         <div style="text-align:center; margin-top:40px;">
-          <button type="submit" class="btn btn-rouge" style="min-width:260px; font-size:12px;">
-            Envoyer ma réponse
-          </button>
+          <button type="submit" class="btn btn-rouge" style="min-width:260px; font-size:12px;">Envoyer ma réponse</button>
         </div>
-
       </form>
-    </div><!-- /rsvp-form -->
-
-    <!-- Visuel couple — pleine largeur de la section -->
-    <div style="margin-top: 60px; max-width: 900px; margin-left: auto; margin-right: auto;">
-      <img
-        src="images/hero-photo-desktop.jpg"
-        alt="Alexia & Pierre"
-        style="width: 100%; display: block;"
-      >
     </div>
 
+    <div style="margin-top: 60px; max-width: 900px; margin-left: auto; margin-right: auto;"><img src="images/hero-photo-desktop.jpg" alt="Alexia &amp; Pierre" style="width: 100%; display: block;"></div>
   </section>
 
-  <!-- Page merci -->
   <div class="merci-page" id="merciPage" style="display:none;">
     <img src="images/logo-transparent.png" alt="Alexia + Pierre" style="height:80px; mix-blend-mode:multiply; margin-bottom:32px;" onerror="this.style.display='none'">
     <h1>Merci !</h1>
@@ -203,11 +148,9 @@
         document.body.style.overflow = '';
       });
     });
-
-    const radiosPresence = document.querySelectorAll('input[name="presence"]');
     const blocAbsent = document.getElementById('bloc-absent');
     const blocPresent = document.getElementById('bloc-present');
-    radiosPresence.forEach(radio => {
+    document.querySelectorAll('input[name="presence"]').forEach(radio => {
       radio.addEventListener('change', () => {
         const isOui = radio.value === 'oui';
         blocPresent.classList.toggle('visible', isOui);
@@ -246,26 +189,32 @@
       e.preventDefault();
       const presence = document.querySelector('input[name="presence"]:checked');
       if (!presence) { alert('Merci d\'indiquer si vous serez présent(e).'); return; }
-      const nom = document.getElementById('prenom-nom').value.trim();
-      if (!nom) { alert('Merci de renseigner votre nom.'); return; }
-      const formData = new FormData(this);
+      if (!document.getElementById('prenom-nom').value.trim()) { alert('Merci de renseigner votre nom.'); return; }
+      if (!document.getElementById('email').value.trim()) { alert('Merci de renseigner votre email.'); return; }
+      const isOui = presence.value === 'oui';
+      const form = this;
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
       try {
         const response = await fetch('https://formspree.io/f/mbdvyapa', {
-          method: 'POST', body: formData, headers: { 'Accept': 'application/json' }
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
         });
         if (response.ok) {
-          const isOui = presence.value === 'oui';
           document.getElementById('merciText').textContent = isOui
-            ? `Votre réponse a bien été enregistrée. Nous sommes impatients de vous retrouver au Château de Canon le 26 juin 2027 !`
-            : `Nous sommes désolés de ne pas pouvoir vous avoir parmi nous, mais merci pour votre message !`;
-          this.closest('section').style.display = 'none';
+            ? 'Votre réponse a bien été enregistrée. Nous sommes impatients de vous retrouver au Château de Canon le 26 juin 2027 !'
+            : 'Nous sommes désolés de ne pas pouvoir vous avoir parmi nous, mais merci pour votre message !';
+          form.closest('section').style.display = 'none';
           document.getElementById('merciPage').style.display = 'flex';
           window.scrollTo({ top: 0, behavior: 'smooth' });
         } else {
-          alert('Une erreur s\'est produite. Merci de réessayer ou de nous contacter directement.');
+          alert('Une erreur est survenue. Merci de réessayer ou de nous écrire directement.');
+          btn.disabled = false;
         }
-      } catch (error) {
-        alert('Une erreur s\'est produite. Merci de réessayer ou de nous contacter directement.');
+      } catch (err) {
+        alert('Une erreur est survenue. Merci de réessayer ou de nous écrire directement.');
+        btn.disabled = false;
       }
     });
   </script>
